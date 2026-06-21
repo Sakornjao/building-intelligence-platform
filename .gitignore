@@ -1,0 +1,19 @@
+.DS_Store
+
+# Local environment parameters and secrets.
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+data/
+models/
