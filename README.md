@@ -464,7 +464,8 @@ Notes:
 - `.env` is ignored by Git and should contain real local parameters.
 - `.env.example` is committed and should only contain placeholders.
 - For Docker, make sure `API_PORT`, `API_PUBLIC_PORT`, `INFLUXDB_PORT`, `POSTGRES_PORT`, and `GRAFANA_PORT` are valid port numbers.
-- For the FastAPI app, `API_V1_PREFIX` should be the API prefix used by routes.
+- For local Postgres, prefer a non-default host port such as `15432` to avoid conflicts with other local database tools.
+- For the FastAPI app, `API_V1_PREFIX` must start with `/`, for example `/api/v1`.
 
 ### 2. Run Local Python API
 
@@ -482,6 +483,12 @@ The API will be available at:
 
 Stop the API with `Ctrl+C`.
 
+If the reload watcher fails on macOS or in a restricted shell, run:
+
+```bash
+make dev-basic
+```
+
 ### 3. Run Docker Stack
 
 ```bash
@@ -493,7 +500,24 @@ Local services:
 - FastAPI: `http://localhost:8000`
 - InfluxDB: `http://localhost:8086`
 - Grafana: `http://localhost:3000`
-- PostgreSQL: `localhost:5432`
+- PostgreSQL: `localhost:<POSTGRES_PORT>`
+
+PostgreSQL is not an HTTP service, so do not open `localhost:<POSTGRES_PORT>` in a browser.
+Use the database commands instead:
+
+```bash
+make db-check
+make db-shell
+```
+
+If Postgres was initialized with old local settings and you need a clean database,
+reset the Docker volumes:
+
+```bash
+make db-reset
+```
+
+This removes local Docker volumes for the stack and starts Postgres again.
 
 Stop the Docker stack with:
 
